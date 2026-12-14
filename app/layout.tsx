@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, Spline_Sans_Mono } from "next/font/google";
-import { site } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
 
@@ -10,10 +10,10 @@ const mono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-mono-src",
 
 const title = `${site.name}: ${site.role}`;
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${site.name}` },
-  description: "Software, automation and AI for startups, growing businesses and agencies. Fixed scope, clear milestones, full handover.",
-  openGraph: { title, type: "website" },
+  description: `${site.tagline} ${site.summary}`,
+  openGraph: { title, description: site.tagline, type: "website" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/", types: { "application/rss+xml": "/blog/rss.xml" } },
 };

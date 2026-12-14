@@ -3,9 +3,14 @@ import {
   stops,
   stack,
   services,
+  packages,
+  projects,
   steps,
   checklist,
   testimonials,
+  experience,
+  skills,
+  education,
 } from "@/lib/site";
 import Link from "next/link";
 import BriefForm from "./BriefForm";
@@ -14,6 +19,7 @@ import PackageGrid from "./PackageGrid";
 import RushHour from "./RushHour";
 import Estimator from "./Estimator";
 import WorkSlider from "./WorkSlider";
+import { BrandMark } from "./ui/brand-mark";
 
 // max-w-[1480px]
 const wrap = "mx-auto w-full  max-w-[1380px] px-5 sm:px-8 lg:px-12";
@@ -36,6 +42,11 @@ const Briefcase = () => (
   <svg {...ic}>
     <rect x="3" y="7" width="18" height="13" rx="2" />
     <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+  </svg>
+);
+const Download = () => (
+  <svg {...ic}>
+    <path d="M12 3v12M7 11l5 5 5-5M4 20h16" />
   </svg>
 );
 const ArrowUpRight = () => (
@@ -111,7 +122,7 @@ export function Header() {
       .filter((s) => !["top", "play", "contact"].includes(s.id))
       .map((s) => ({ href: `/#${s.id}`, label: s.label })),
     { href: "/blog", label: "Blog" },
-    { href: "/#contact", label: "Let’s talk" },
+    { href: site.cv, label: "Download CV" },
   ];
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper/90 backdrop-blur">
@@ -142,12 +153,13 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <Link
-            href="/#contact"
-            className="btn btn-pink !hidden !py-2 sm:!inline-flex plausible-event-name=Lets+Talk"
+          <a
+            href={site.cv}
+            download
+            className="btn btn-pink !hidden !py-2 sm:!inline-flex plausible-event-name=Download+CV"
           >
-            Let’s talk
-          </Link>
+            Download CV
+          </a>
           <MobileMenu links={links} />
         </div>
       </div>
@@ -165,7 +177,7 @@ export function Hero() {
         <div className="relative pt-4 max-w-[1320px]">
           <span className="tag absolute -left-2 -top-1 z-10">Hi, I am</span>
           <h1
-            className="rise lg:mt-0 mt-3 font-display text-[clamp(3.4rem,9vw,7.2rem)] font-extrabold leading-[1.02] tracking-tight"
+            className="rise font-display text-[clamp(3.4rem,9vw,7.2rem)] font-extrabold leading-[1.02] tracking-tight"
             style={{ animationDelay: "100ms" }}
           >
             Tobi
@@ -177,21 +189,30 @@ export function Hero() {
           className="rise mt-6 max-w-lg text-2xl leading-snug md:text-3xl"
           style={{ animationDelay: "220ms" }}
         >
-          I <span className="hl">build</span> software and help businesses to
-          solve real problems.
+          Full-stack engineer building <span className="hl">web, mobile and AI-powered</span> products.
+        </p>
+        <p
+          className="rise mt-4 max-w-xl text-lg text-ink-soft"
+          style={{ animationDelay: "280ms" }}
+        >
+          {site.summary}
         </p>
         <div
           className="rise mt-8 flex flex-wrap gap-4"
           style={{ animationDelay: "340ms" }}
         >
           <a
-            href="#contact"
-            className="btn btn-ink plausible-event-name=Hire+Me"
+            href={site.cv}
+            download
+            className="btn btn-ink plausible-event-name=Download+CV"
           >
-            Hire Me <Briefcase />
+            Download CV <Download />
           </a>
-          <a href="#about" className="btn btn-white">
-            My Story <ArrowUpRight />
+          <a href="#work" className="btn btn-white">
+            View my work <ArrowUpRight />
+          </a>
+          <a href="#contact" className="btn btn-white">
+            Contact me <Briefcase />
           </a>
         </div>
         <p
@@ -274,12 +295,77 @@ export function Work() {
     >
       <div className={wrap}>
         <div className={head}>
-          <h2 className={h2}>Shipped products, built end to end.</h2>
+          <h2 className={h2}>Selected work.</h2>
           <p className="mt-4 text-lg text-white/80">
-            Swipe or use the arrows to flip through.
+            Products I have built or led, from AI to mobile. Swipe or use the arrows to flip through.
           </p>
         </div>
         <WorkSlider />
+      </div>
+    </section>
+  );
+}
+
+export function Experience() {
+  return (
+    <section id="experience" className="py-20 md:py-28">
+      <div className={wrap}>
+        <h2 className={`${h2} ${head}`}>Where I have worked.</h2>
+        <ol className="space-y-6">
+          {experience.map((e) => (
+            <li key={e.role + e.org} className="card !p-7">
+              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
+                <h3 className="font-display text-2xl font-extrabold leading-tight md:text-3xl">
+                  {e.role}
+                </h3>
+                <p className="font-mono text-sm">{e.when}</p>
+              </div>
+              <p className="mt-1 font-semibold text-blue">{e.org}</p>
+              <ul className="mt-4 space-y-2">
+                {e.points.map((pt) => (
+                  <li key={pt} className="flex gap-2">
+                    <span className="font-bold text-blue">✓</span>
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {education.map((e) => (
+            <div key={e.title} className="rounded-xl border-2 border-ink bg-surface px-4 py-3">
+              <p className="font-bold">{e.title}</p>
+              <p className="text-sm text-ink-soft">
+                {e.org} · {e.when}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Skills() {
+  return (
+    <section id="skills" className="border-y-2 border-ink bg-butter py-20 md:py-28">
+      <div className={wrap}>
+        <h2 className={`${h2} ${head}`}>What I work with.</h2>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {skills.map((g) => (
+            <div key={g.group} className="card">
+              <h3 className="font-display text-xl font-extrabold">{g.group}</h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {g.items.map((i) => (
+                  <span key={i} className="chip">
+                    {i}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -383,10 +469,10 @@ export function Process() {
 
 export function About() {
   const points = [
-    "Web applications, backend systems and mobile apps",
-    "Automation and integrations that improve how work gets done",
-    "AI features guided by a clear business need",
-    "A behind-the-scenes technical partner for agencies",
+    "Full-stack: Next.js, NestJS, Node.js and PostgreSQL",
+    "Mobile: React Native apps released to both app stores",
+    "AI: RAG pipelines on pgvector, with OCR fallbacks",
+    "Leadership: mentored 5+ developers and led a frontend team",
   ];
   return (
     <section
@@ -417,10 +503,10 @@ export function About() {
         <div>
           <h2 className={h2}>About me</h2>
           <p className="mt-6 max-w-2xl text-xl leading-snug">
-            I’m {site.name}, a Software Engineer and Technical Partner. I help
-            startup founders, growing businesses and digital agencies,
-            especially teams in the US, UK, Canada and Australia, turn business
-            problems into practical software.
+            I’m {site.name}, a full-stack engineer based in Lagos. I led
+            frontend engineering on a workforce management platform used by
+            47+ staff, shipped its React Native app to both app stores, and
+            built Counselr, an AI contract-analysis product, from scratch.
           </p>
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">
             {points.map((p) => (
@@ -433,8 +519,10 @@ export function About() {
             ))}
           </ul>
           <p className="mt-6 max-w-2xl text-ink-soft">
-            I start by understanding the problem and the outcome you want, then
-            find the simplest solution that creates real value.
+            I like turning messy real-world workflows into reliable software,
+            and I enjoy mentoring junior developers. I have worked remotely with
+            teams and clients in Australia and Nigeria. I am looking for a
+            full-stack role where AI features are part of the product.
           </p>
         </div>
       </div>
@@ -443,6 +531,82 @@ export function About() {
 }
 
 export function Contact() {
+  const wanted = [
+    "Full-stack or product engineering roles",
+    "Teams building AI-powered features",
+    "Remote, or Lagos-based",
+    "TypeScript, React, Next.js, NestJS and React Native",
+  ];
+  return (
+    <section id="contact" className="bg-butter py-20 md:py-28">
+      <div className={`${wrap} grid gap-12 lg:grid-cols-2`}>
+        <div>
+          <h2 className="font-display text-5xl font-extrabold leading-[0.98] tracking-tight md:text-7xl">
+            Hiring a full-stack engineer? Let’s talk.
+          </h2>
+          <p className="mt-6 max-w-md text-lg">
+            Email is the fastest way to reach me. My CV has the full history.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${site.email}`}
+              className="btn btn-ink plausible-event-name=Email+Me"
+            >
+              Email me
+            </a>
+            <a
+              href={site.cv}
+              download
+              className="btn btn-pink plausible-event-name=Download+CV"
+            >
+              Download CV <Download />
+            </a>
+            {site.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-white"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="card self-start !p-7">
+          <h3 className="font-display text-2xl font-extrabold">
+            What I’m looking for
+          </h3>
+          <ul className="mt-4 space-y-3">
+            {wanted.map((w) => (
+              <li key={w} className="flex gap-2">
+                <span className="font-bold text-blue">✓</span>
+                {w}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FreelanceIntro() {
+  return (
+    <section className={`${wrap} pt-14 md:pt-20`}>
+      <div className={head}>
+        <h1 className={h2}>Freelance work.</h1>
+        <p className="mt-4 text-lg text-ink-soft">
+          Alongside full-time roles, I take on a limited number of fixed-scope
+          projects for startups, growing businesses and agencies.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function FreelanceContact() {
   return (
     <section id="contact" className="bg-butter py-20 md:py-28">
       <div className={`${wrap} grid gap-12 lg:grid-cols-2`}>
@@ -485,9 +649,14 @@ export function Footer() {
       <p>
         © {new Date().getFullYear()} {site.name}. Built in {site.location}.
       </p>
-      <a href="#top" className="font-semibold underline underline-offset-4">
-        Back to top
-      </a>
+      <div className="flex items-center gap-5">
+        <Link href="/freelance" className="underline underline-offset-4">
+          Freelance work
+        </Link>
+        <a href="#top" className="font-semibold underline underline-offset-4">
+          Back to top
+        </a>
+      </div>
     </footer>
   );
 }

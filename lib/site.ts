@@ -1,14 +1,22 @@
 // DRAFT copy. Anything marked TODO needs your real details.
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.tobimakinde.com";
+
 export const site = {
   name: "Tobi Makinde",
   initials: "TM",
-  role: "Software Engineer & Technical Partner",
+  fullName: "Oluwatobi Makinde",
+  role: "Full-Stack Software Engineer",
+  tagline: "Full-stack engineer building web, mobile and AI-powered products.",
+  summary:
+    "3+ years shipping production apps with TypeScript, React, Next.js, NestJS and React Native, including a multi-tenant workforce platform and an AI contract-analysis product.",
+  cv: "/Tobi-Makinde-CV.pdf", // file lives in /public
   location: "Lagos, Nigeria",
   tz: "WAT, UTC+1",
-  email: "hello@tobimakinde.com",
+  email: "makinde.tobiloba@gmail.com",
   portrait: "/portrait.jpg",
   heroImage: "", // TODO: a transparent PNG of your hero illustration, e.g. "/hero.png" (file in /public)
-  status: "Available for projects", // TODO add a start month
+  status: "Open to full-stack roles, remote or Lagos-based",
   links: [
     { label: "X @Oluwatobistack", href: "https://x.com/Oluwatobistack" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/makinde-tobi/" },
@@ -19,26 +27,28 @@ export const site = {
 
 export const stops = [
   { id: "top", label: "Home" },
-  { id: "services", label: "Services" },
-  { id: "packages", label: "Packages" },
   { id: "work", label: "Work" },
-  { id: "process", label: "Process" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
   { id: "play", label: "Detour" },
   { id: "about", label: "About" },
-  { id: "contact", label: "Terminal" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const stack = [
   "Next.js 15",
   "TypeScript",
+  "React",
   "React Native",
   "Expo",
   "Node.js",
-  "Supabase",
+  "NestJS",
   "PostgreSQL",
+  "pgvector",
+  "Supabase",
+  "Firebase",
   "Paystack",
   "Stripe",
-  "OpenRouter",
 ];
 
 export const services = [
@@ -102,19 +112,38 @@ export const packages = [
 export const projects = [
   {
     name: "Counselr",
-    tagline: "AI contract analysis, built end to end.",
-    role: "Full stack developer",
-    stack: ["Next.js", "pgvector", "OpenRouter"],
+    tagline: "AI contract analysis, built end to end. Live in beta.",
+    role: "Full-stack developer",
+    stack: ["Next.js", "TypeScript", "pgvector", "RAG", "OpenRouter"],
     tone: "bg-butter",
+    fit: "contain",
+    points: [
+      "Reads NDAs, service agreements and employment contracts, flags risky clauses and suggests rewrites",
+      "RAG pipeline with chunking, embeddings and pgvector retrieval for context-aware document chat",
+      "Mistral OCR fallback for scanned files, plus multi-tenant orgs, role-based access and background jobs",
+    ],
+    result: "Average analysis time: about 20 seconds.",
+    // url: "https://counselr.io",
+    url: "https://counselr2.vercel.app/",
+    image: "/projects/counselr-homepage.png",
+  },
+  {
+    name: "Workforce Management Platform",
+    tagline:
+      "Multi-tenant platform for payroll, timesheets, documents and ticketing, with a React Native field app.",
+    role: "Technical team lead, frontend",
+    stack: ["React", "TypeScript", "React Native", "Node.js", "Firebase"],
+    tone: "bg-mint",
     fit: "cover",
     points: [
-      "Reads NDAs, service agreements and employment contracts",
-      "Flags risky clauses and summarizes obligations",
-      "Suggests rewrites before you sign",
+      "Used by 2 organisations and 47+ staff, with role-based interfaces for admins, coordinators and support workers",
+      "Geofenced clock-in so staff can only check in near their visit location",
+      "Shift push notifications, and the app released to Google Play and the Apple App Store",
     ],
-    result: "",
-    url: "",
-    image: "/projects/counselr-homepage.png",
+    result: "Built at Promax IT Solutions, Oct 2023 to Feb 2026.",
+
+    url: "https://app.promaxcare.com.au",
+    image: "/projects/promax-updated.png",
   },
   {
     name: "SwiftBite",
@@ -138,31 +167,144 @@ export const projects = [
     role: "Web developer",
     stack: ["Next.js"],
     tone: "bg-pink",
-    fit: "cover",
+    fit: "contain",
     points: [
       "Website for a registered NDIS provider in Canberra",
       "Clear paths to refer someone, find support or get in touch",
     ],
     result: "",
-    url: "",
+    url: "https://maxicareplus.com.au",
     image: "/projects/maxicare.webp",
   },
   {
     name: "Shemewé Collective",
-    tagline: "A website for a workplace wellbeing consultancy.",
-    role: "Web developer",
-    stack: ["Next.js"],
+    tagline: "A website and blog for a workplace wellbeing consultancy.",
+    role: "Freelance web developer",
+    stack: ["Next.js", "Supabase", "Resend"],
     tone: "bg-mint",
-    fit: "cover",
+    fit: "contain",
     points: [
-      "Modern alternatives to the traditional employee assistance program",
-      "Wellness circles and group support, with a clear booking call to action",
+      "DOCX-to-JSON ingestion and slug-based routing, so articles publish without developer help",
+      "Newsletter signups and email delivery; traffic and signups grew alongside the client's marketing",
     ],
     result: "",
-    url: "",
+    url: "https://shemewe.com.au",
     image: "/projects/shemewe.webp",
   },
-]; // TODO: roles and points are drafts. Add a real result, a live url, and a Counselr screenshot (in /public/projects).
+]; // TODO: add a Counselr screenshot and a Workforce Platform screenshot (in /public/projects) if you are allowed to show them.
+
+export const experience = [
+  {
+    role: "Independent Product Developer",
+    org: "Shutterport (MVP in development)",
+    when: "Jul 2026 – Present",
+    points: [
+      "Building a platform for photography studios to organise galleries and deliver photos to clients (NestJS, PostgreSQL, Drizzle ORM, Next.js).",
+      "Designing workflows for gallery management, collaboration, client access and controlled downloads, with Cloudinary for image delivery.",
+    ],
+  },
+  {
+    role: "Technical Partner (Freelance)",
+    org: "Shemewé Collective",
+    when: "Mar 2026 – Jun 2026",
+    points: [
+      "Built the website and blog for an international consulting client with Next.js and Supabase, including a DOCX-to-JSON publishing workflow.",
+      "Managed twice-monthly article publishing; site traffic and newsletter signups grew alongside the client's marketing.",
+      "Set up Microsoft 365 Business and provided ongoing technical support.",
+    ],
+  },
+  {
+    role: "Technical Team Lead",
+    org: "Promax IT Solutions (Remote, Australia)",
+    when: "Oct 2023 – Feb 2026",
+    points: [
+      "Led frontend engineering for a multi-tenant workforce platform used by 2 organisations and 47+ staff: payroll, timesheets, documents and ticketing.",
+      "Automated manual payroll and timesheet processes, and added AI-assisted support for non-trivial complaints, which reduced support tickets.",
+      "Built the React Native field app and released it to Google Play and the Apple App Store, with geofenced clock-in and shift push notifications.",
+      "Mentored 5+ developers, including interns and bootcamp graduates.",
+    ],
+  },
+  {
+    role: "Lead Software Engineer (part-time, concurrent)",
+    org: "Greall Technologies",
+    when: "Dec 2024 – Dec 2025",
+    points: [
+      "Built the frontend for Greall Socials, a social media growth platform, and a React Native auction app with real-time countdown timers.",
+      "Built the company website in Next.js with a focus on performance and SEO.",
+      "Set up Azure DevOps CI/CD, cutting deployments from 30–40 minutes of manual cPanel uploads to live in under 2 minutes.",
+    ],
+  },
+];
+
+export const skills = [
+  { group: "Languages", items: ["JavaScript (ES6+)", "TypeScript", "SQL"] },
+  {
+    group: "Frontend",
+    items: ["React", "Next.js", "Redux Toolkit", "React Query", "Tailwind CSS"],
+  },
+  {
+    group: "Backend",
+    items: [
+      "Node.js",
+      "Express",
+      "NestJS",
+      "REST APIs",
+      "Supabase Auth",
+      "RBAC",
+    ],
+  },
+  {
+    group: "Mobile",
+    items: [
+      "React Native",
+      "Expo",
+      "Firebase",
+      "Push notifications",
+      "Geofencing",
+    ],
+  },
+  {
+    group: "AI & Data",
+    items: [
+      "RAG",
+      "Vector embeddings",
+      "Semantic search",
+      "OpenAI API",
+      "Mistral OCR",
+      "pgvector",
+    ],
+  },
+  {
+    group: "Databases",
+    items: ["PostgreSQL", "MongoDB", "Supabase", "Drizzle ORM"],
+  },
+  {
+    group: "Tools & Testing",
+    items: [
+      "Jest",
+      "Vitest",
+      "Azure DevOps",
+      "CI/CD",
+      "Trigger.dev",
+      "Resend",
+      "Vercel",
+      "Git",
+    ],
+  },
+];
+
+export const education = [
+  {
+    title: "Diploma, Software Engineering",
+    org: "SQI College of ICT",
+    when: "2021",
+  },
+  {
+    title: "HNG11 Internship: Finalist, Mobile Development",
+    org: "About 50 finalists from 500–800 participants",
+    when: "2024",
+  },
+];
 
 export const steps = [
   {
@@ -210,7 +352,7 @@ export const testimonials = [
   },
   {
     quote:
-      "I highly recommend Tobi as a Frontend & Mobile Developer. With expertise in React.js, Next.js, and Expo React Native, Oluwatobi excels at building fast, scalable digital products for startups. His technical skill and product-driven mindset make him a great asset to any team.",
+      "I highly recommend Oluwatobi Makinde as a Frontend & Mobile Developer. With expertise in React.js, Next.js, and Expo React Native, Oluwatobi excels at building fast, scalable digital products for startups. His technical skill and product-driven mindset make him a great asset to any team.",
     name: "Taye Abolarin",
     initials: "TA",
     role: "Product Designer",
