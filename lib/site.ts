@@ -140,7 +140,7 @@ export const projects = [
       "Geofenced clock-in so staff can only check in near their visit location",
       "Shift push notifications, and the app released to Google Play and the Apple App Store",
     ],
-    result: "Built at Promax IT Solutions, Oct 2023 to Feb 2026.",
+    result: "Built at Promax IT Solutions, Oct 2022 to Feb 2026.",
 
     url: "https://app.promaxcare.com.au",
     image: "/projects/promax-updated.png",

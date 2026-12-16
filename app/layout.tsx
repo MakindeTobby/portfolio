@@ -5,7 +5,7 @@ import {
   Spline_Sans_Mono,
 } from "next/font/google";
 import { site, siteUrl } from "@/lib/site";
-import Analytics from "@/components/Analytics";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
