@@ -189,7 +189,8 @@ export function Hero() {
           className="rise mt-6 max-w-lg text-2xl leading-snug md:text-3xl"
           style={{ animationDelay: "220ms" }}
         >
-          Full-stack engineer building <span className="hl">web, mobile and AI-powered</span> products.
+          Full-stack engineer building{" "}
+          <span className="hl">web, mobile and AI-powered</span> products.
         </p>
         <p
           className="rise mt-4 max-w-xl text-lg text-ink-soft"
@@ -297,7 +298,8 @@ export function Work() {
         <div className={head}>
           <h2 className={h2}>Selected work.</h2>
           <p className="mt-4 text-lg text-white/80">
-            Products I have built or led, from AI to mobile. Swipe or use the arrows to flip through.
+            Products I have built or led, from AI to mobile. Swipe or use the
+            arrows to flip through.
           </p>
         </div>
         <WorkSlider />
@@ -334,7 +336,10 @@ export function Experience() {
         </ol>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {education.map((e) => (
-            <div key={e.title} className="rounded-xl border-2 border-ink bg-surface px-4 py-3">
+            <div
+              key={e.title}
+              className="rounded-xl border-2 border-ink bg-surface px-4 py-3"
+            >
               <p className="font-bold">{e.title}</p>
               <p className="text-sm text-ink-soft">
                 {e.org} · {e.when}
@@ -349,7 +354,10 @@ export function Experience() {
 
 export function Skills() {
   return (
-    <section id="skills" className="border-y-2 border-ink bg-butter py-20 md:py-28">
+    <section
+      id="skills"
+      className="border-y-2 border-ink bg-butter py-20 md:py-28"
+    >
       <div className={wrap}>
         <h2 className={`${h2} ${head}`}>What I work with.</h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -482,8 +490,8 @@ export function About() {
       <div
         className={`${wrap} grid items-center gap-12 lg:grid-cols-[0.75fr_1.25fr]`}
       >
-        <div className="card -rotate-2 !p-3">
-          <div className="grid aspect-[4/5] place-items-center overflow-hidden rounded-xl border-2 border-ink bg-blue text-white">
+        <div className="card -rotate-2 p-3!">
+          <div className="grid aspect-4/5 place-items-center overflow-hidden rounded-xl border-2 border-ink bg-blue text-white">
             {site.portrait ? (
               <img
                 src={site.portrait}
@@ -503,10 +511,12 @@ export function About() {
         <div>
           <h2 className={h2}>About me</h2>
           <p className="mt-6 max-w-2xl text-xl leading-snug">
-            I’m {site.name}, a full-stack engineer based in Lagos. I led
-            frontend engineering on a workforce management platform used by
-            47+ staff, shipped its React Native app to both app stores, and
-            built Counselr, an AI contract-analysis product, from scratch.
+            I'm {site.name}, a software engineer based in Lagos, Nigeria. I
+            enjoy building practical software that solves real problems and
+            helps businesses work better. My interests span web and mobile
+            development, backend engineering, and AI integration. Beyond coding,
+            I enjoy learning, sharing knowledge, and exploring how technology
+            can create meaningful business value.
           </p>
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">
             {points.map((p) => (

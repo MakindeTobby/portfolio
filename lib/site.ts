@@ -9,8 +9,8 @@ export const site = {
   role: "Full-Stack Software Engineer",
   tagline: "Full-stack engineer building web, mobile and AI-powered products.",
   summary:
-    "3+ years shipping production apps with TypeScript, React, Next.js, NestJS and React Native, including a multi-tenant workforce platform and an AI contract-analysis product.",
-  cv: "/Tobi-Makinde-CV.pdf", // file lives in /public
+    "4+ years shipping production apps with TypeScript, React, Next.js, NestJS and React Native, including a multi-tenant workforce platform and an AI contract-analysis product.",
+  cv: "/Tobi_Makinde_C.pdf", // file lives in /public
   location: "Lagos, Nigeria",
   tz: "WAT, UTC+1",
   email: "makinde.tobiloba@gmail.com",
@@ -136,7 +136,7 @@ export const projects = [
     tone: "bg-mint",
     fit: "cover",
     points: [
-      "Used by 2 organisations and 47+ staff, with role-based interfaces for admins, coordinators and support workers",
+      "Used by 2 organisations and 100+ staff, with role-based interfaces for admins, coordinators and support workers",
       "Geofenced clock-in so staff can only check in near their visit location",
       "Shift push notifications, and the app released to Google Play and the Apple App Store",
     ],
@@ -216,9 +216,9 @@ export const experience = [
   {
     role: "Technical Team Lead",
     org: "Promax IT Solutions (Remote, Australia)",
-    when: "Oct 2023 – Feb 2026",
+    when: "Oct 2022 – Feb 2026",
     points: [
-      "Led frontend engineering for a multi-tenant workforce platform used by 2 organisations and 47+ staff: payroll, timesheets, documents and ticketing.",
+      "Led frontend engineering for a multi-tenant workforce platform used by 2 organisations and 100+ staff: payroll, timesheets, documents and ticketing.",
       "Automated manual payroll and timesheet processes, and added AI-assisted support for non-trivial complaints, which reduced support tickets.",
       "Built the React Native field app and released it to Google Play and the Apple App Store, with geofenced clock-in and shift push notifications.",
       "Mentored 5+ developers, including interns and bootcamp graduates.",
